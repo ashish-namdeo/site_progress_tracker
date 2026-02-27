@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Progress Report — <%= @site.name %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;900&display=swap" rel="stylesheet">
+    <style type="text/css">
+      body { font-family: 'Outfit', sans-serif; }
+      @media print {
+        .no-print { display: none !important; }
+        body { padding: 0 !important; }
+      }
+    </style>
+  </head>
+  <body class="bg-slate-100 min-h-screen">
+    <nav class="no-print sticky top-0 bg-white/80 backdrop-blur-md border-b border-slate-200 z-50">
+      <div class="max-w-5xl mx-auto px-8 h-20 flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <%= link_to current_user.admin? ? admin_site_path(@site) : site_path(@site), class: "size-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-500 hover:bg-slate-200 transition-all border border-slate-200" do %>
+            <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+          <% end %>
+          <div>
+            <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest leading-none">Intelligence Hub</p>
+            <h1 class="text-sm font-black text-slate-900 uppercase tracking-tighter mt-1">Audit Generation</h1>
+          </div>
+        </div>
+        <button onclick="window.print()" class="h-11 px-6 bg-slate-900 text-white text-xs font-black uppercase tracking-widest rounded-xl shadow-lg hover:bg-slate-800 transition-all flex items-center gap-2">
+          <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Export to PDF
+        </button>
+      </div>
+    </nav>
+
+    <main class="py-12">
+      <div class="shadow-2xl shadow-slate-900/10 rounded-b-3xl overflow-hidden">
+        <%= yield %>
+      </div>
+    </main>
+
+    <footer class="py-12 text-center no-print">
+      <p class="text-[10px] text-slate-400 font-bold uppercase tracking-[0.3em]">© <%= Time.now.year %> TrackProgress Enterprise • Confidential</p>
+    </footer>
+  </body>
+</html>

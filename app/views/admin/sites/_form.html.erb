@@ -1,0 +1,124 @@
+<%= form_with(model: [:admin, site], local: true, class: "flex flex-col gap-6") do |f| %>
+  <% if site.errors.any? %>
+    <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-500 text-sm flex items-start gap-3">
+      <span class="material-symbols-outlined text-lg">error</span>
+      <div class="flex flex-col gap-1">
+        <span class="font-black uppercase tracking-widest text-[10px]">Verification Failure</span>
+        <ul class="list-disc pl-4 font-bold text-xs">
+          <% site.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+          <% end %>
+        </ul>
+      </div>
+    </div>
+  <% end %>
+
+  <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-8 flex flex-col gap-10">
+    <%# Section: Site Identity %>
+    <div class="space-y-6">
+      <h3 class="text-[10px] text-slate-400 font-black uppercase tracking-[0.2em] flex items-center gap-2">
+        <span class="material-symbols-outlined text-sm">apartment</span> Site Identity
+      </h3>
+      
+      <div class="flex flex-col gap-2">
+        <%= f.label :name, "Project Designation", class: "text-[10px] text-slate-400 font-black uppercase tracking-widest px-1" %>
+        <%= f.text_field :name, class: "w-full rounded-xl border-slate-200 bg-slate-50 text-slate-900 h-14 px-4 text-base font-bold focus:ring-2 focus:ring-primary/50 transition-all", placeholder: "e.g. Skyline Heights Phase 1" %>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="flex flex-col gap-2">
+          <%= f.label :location, class: "text-[10px] text-slate-400 font-black uppercase tracking-widest px-1" %>
+          <%= f.text_field :location, class: "w-full rounded-xl border-slate-200 bg-slate-50 text-slate-900 h-14 px-4 text-base focus:ring-2 focus:ring-primary/50 transition-all", placeholder: "City, State" %>
+        </div>
+        <div class="flex flex-col gap-2">
+          <%= f.label :client_name, "Client Entity", class: "text-[10px] text-slate-400 font-black uppercase tracking-widest px-1" %>
+          <%= f.text_field :client_name, class: "w-full rounded-xl border-slate-200 bg-slate-50 text-slate-900 h-14 px-4 text-base focus:ring-2 focus:ring-primary/50 transition-all", placeholder: "Client Organization" %>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="flex flex-col gap-2">
+          <%= f.label :start_date, "Mobilization Date", class: "text-[10px] text-slate-400 font-black uppercase tracking-widest px-1" %>
+          <%= f.date_field :start_date, class: "w-full rounded-xl border-slate-200 bg-slate-50 text-slate-900 h-14 px-4 text-base focus:ring-2 focus:ring-primary/50 transition-all" %>
+        </div>
+        <div class="flex flex-col gap-2">
+          <%= f.label :end_date, "Target Handover", class: "text-[10px] text-slate-400 font-black uppercase tracking-widest px-1" %>
+          <%= f.date_field :end_date, class: "w-full rounded-xl border-slate-200 bg-slate-50 text-slate-900 h-14 px-4 text-base focus:ring-2 focus:ring-primary/50 transition-all" %>
+        </div>
+      </div>
+    </div>
+
+    <%# Section: Commercial Details %>
+    <div class="pt-10 border-t border-slate-100 space-y-6">
+      <h3 class="text-[10px] text-slate-400 font-black uppercase tracking-[0.2em] flex items-center gap-2">
+        <span class="material-symbols-outlined text-sm">payments</span> Commercial Overview
+      </h3>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="flex flex-col gap-2">
+          <%= f.label :contract_value, "Contract Value (₹)", class: "text-[10px] text-slate-400 font-black uppercase tracking-widest px-1" %>
+          <%= f.number_field :contract_value, class: "w-full rounded-xl border-slate-200 bg-slate-50 text-slate-900 h-14 px-4 text-base font-bold focus:ring-2 focus:ring-primary/50 transition-all" %>
+        </div>
+        <div class="flex flex-col gap-2">
+          <%= f.label :target_quantity, "Delivery Target", class: "text-[10px] text-slate-400 font-black uppercase tracking-widest px-1" %>
+          <%= f.number_field :target_quantity, class: "w-full rounded-xl border-slate-200 bg-slate-50 text-slate-900 h-14 px-4 text-base font-bold focus:ring-2 focus:ring-primary/50 transition-all" %>
+        </div>
+        <div class="flex flex-col gap-2">
+          <%= f.label :unit, "Measurement Unit", class: "text-[10px] text-slate-400 font-black uppercase tracking-widest px-1" %>
+          <%= f.text_field :unit, class: "w-full rounded-xl border-slate-200 bg-slate-50 text-slate-900 h-14 px-4 text-base focus:ring-2 focus:ring-primary/50 transition-all", placeholder: "sq ft, m3, etc." %>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <%= f.label :payment_received, "Liquidity Inflow (₹ Received)", class: "text-[10px] text-slate-400 font-black uppercase tracking-widest px-1" %>
+        <%= f.number_field :payment_received, class: "w-full rounded-xl border-slate-200 bg-slate-50 text-slate-900 h-14 px-4 text-base focus:ring-2 focus:ring-primary/50 transition-all", placeholder: "0.00" %>
+      </div>
+    </div>
+
+    <%# Section: Field Operations %>
+    <div class="pt-10 border-t border-slate-100 space-y-6">
+      <h3 class="text-[10px] text-slate-400 font-black uppercase tracking-[0.2em] flex items-center gap-2">
+        <span class="material-symbols-outlined text-sm">engineering</span> Field Operations
+      </h3>
+
+      <div class="flex flex-col gap-2">
+        <%= f.label :supervisor_id, "Designated Project Lead", class: "text-[10px] text-slate-400 font-black uppercase tracking-widest px-1" %>
+        <%= f.collection_select :supervisor_id, @supervisors, :id, :name, { include_blank: 'Select field lead' }, { class: "w-full rounded-xl border-slate-200 bg-slate-50 text-slate-900 h-14 px-4 text-base focus:ring-2 focus:ring-primary/50 transition-all appearance-none" } %>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
+        <label class="flex flex-col gap-4 bg-slate-50 p-6 rounded-2xl border border-slate-200 cursor-pointer group hover:bg-white transition-all">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Site Map / Layout</span>
+            <span class="material-symbols-outlined text-primary">map</span>
+          </div>
+          <%= f.file_field :site_map, class: "text-xs font-bold text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-[10px] file:font-black file:uppercase file:bg-primary/10 file:text-primary hover:file:bg-primary/20 cursor-pointer" %>
+          <% if site.site_map.attached? %>
+            <div class="flex items-center gap-2 text-[10px] font-black text-emerald-600 uppercase">
+              <span class="material-symbols-outlined text-sm">check_circle</span> Map Data Linked
+            </div>
+          <% end %>
+        </label>
+
+        <label class="flex flex-col gap-4 bg-slate-50 p-6 rounded-2xl border border-slate-200 cursor-pointer group hover:bg-white transition-all">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Design Sketch</span>
+            <span class="material-symbols-outlined text-primary">draw</span>
+          </div>
+          <%= f.file_field :site_sketch, class: "text-xs font-bold text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-[10px] file:font-black file:uppercase file:bg-primary/10 file:text-primary hover:file:bg-primary/20 cursor-pointer" %>
+          <% if site.site_sketch.attached? %>
+            <div class="flex items-center gap-2 text-[10px] font-black text-emerald-600 uppercase">
+              <span class="material-symbols-outlined text-sm">check_circle</span> Sketch Synchronized
+            </div>
+          <% end %>
+        </label>
+      </div>
+    </div>
+
+    <%# Section: Actions %>
+    <div class="pt-12 flex items-center gap-4 border-t border-slate-100">
+      <%= f.submit (site.new_record? ? "Initialize Construction Site" : "Synchronize Project Data"), class: "h-16 px-10 bg-primary text-white font-black rounded-2xl shadow-xl shadow-primary/25 hover:bg-primary/90 active:scale-[0.98] transition-all cursor-pointer flex-1 uppercase text-xs tracking-widest" %>
+      <%= link_to "Abort", admin_sites_path, class: "h-16 px-10 border border-slate-200 text-slate-500 font-black rounded-2xl hover:bg-slate-50 transition-all no-underline flex items-center justify-center uppercase text-[10px] tracking-[0.2em]" %>
+    </div>
+  </div>
+<% end %>

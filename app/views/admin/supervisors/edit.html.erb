@@ -1,0 +1,7 @@
+<% content_for :page_title, "Modify Staff Profile" %>
+
+<% content_for :page_title, "Edit Supervisor - #{@supervisor.name}" %>
+
+<div class="max-w-2xl mx-auto">
+  <%= render 'form', supervisor: @supervisor %>
+</div>

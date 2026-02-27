@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#6467f2",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101122",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="relative flex h-full min-h-screen w-full flex-col bg-background-light dark:bg-background-dark overflow-x-hidden max-w-md mx-auto border-x border-slate-200 dark:border-slate-800 shadow-2xl">
+<!-- Top Navigation -->
+<div class="flex items-center bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md sticky top-0 z-50 p-4 pb-2 justify-between">
+<div class="text-slate-900 dark:text-slate-100 flex size-10 shrink-0 items-center justify-center cursor-pointer">
+<span class="material-symbols-outlined">arrow_back_ios_new</span>
+</div>
+<h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-10">Daily Log: Evidence</h2>
+</div>
+<!-- Progress Stepper -->
+<div class="flex w-full flex-row items-center justify-center gap-3 py-6">
+<div class="h-1.5 w-8 rounded-full bg-primary/30"></div>
+<div class="h-1.5 w-8 rounded-full bg-primary/30"></div>
+<div class="h-1.5 w-12 rounded-full bg-primary shadow-[0_0_8px_rgba(100,103,242,0.6)]"></div>
+</div>
+<!-- Header Content -->
+<div class="px-5">
+<h3 class="text-slate-900 dark:text-white tracking-tight text-2xl font-bold leading-tight pt-2">Step 3: Upload Evidence</h3>
+<p class="text-slate-600 dark:text-slate-400 text-sm font-normal leading-relaxed pt-2">Provide visual proof of today's construction progress for site audit compliance.</p>
+</div>
+<!-- Upload Action Area -->
+<div class="px-5 py-6">
+<div class="relative group">
+<button class="flex w-full cursor-pointer flex-col items-center justify-center gap-3 overflow-hidden rounded-xl h-40 border-2 border-dashed border-primary/40 bg-primary/5 hover:bg-primary/10 transition-all duration-300 group-hover:border-primary">
+<div class="flex items-center justify-center size-14 rounded-full bg-primary/20 text-primary">
+<span class="material-symbols-outlined text-4xl">add_a_photo</span>
+</div>
+<div class="text-center">
+<span class="block text-primary font-bold text-lg">Add Photo</span>
+<span class="text-slate-500 dark:text-slate-400 text-xs">JPEG or PNG up to 10MB</span>
+</div>
+</button>
+</div>
+</div>
+<!-- Photo Grid (Glassmorphic Container) -->
+<div class="px-5 flex-1">
+<div class="flex items-center justify-between mb-4">
+<h4 class="text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Uploaded Photos (4)</h4>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<!-- Photo Item 1 -->
+<div class="relative aspect-square rounded-lg overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 group">
+<img alt="Construction site foundation" class="w-full h-full object-cover" data-alt="Close up of construction site foundation progress" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-mE7MwScL17-wTokr_NI30BOhgcDND-SPHHOLDLG0jWrvxvqMGqrslgt6XWU9lyFLKCV6HhdCi7GS2InT4lK48SR7GOEz8epM161y0lfgGdvIiloPEHYeVf6jl14epWu3ZEPsU0ZDqnqBlq1PcItdAcShLu8h3QHZxkn7x2mOExs_TkhpWPBJwcBwS-92ad9Jg-eF0auHJQao-_OrFmn-EvQGReSCpoGmYrnnSlRk8rQEACykwB3i7B0Z3W5sdojUOrdaIj61QWc"/>
+<div class="absolute top-2 right-2 bg-red-500 text-white rounded-full size-6 flex items-center justify-center cursor-pointer shadow-lg">
+<span class="material-symbols-outlined text-sm">close</span>
+</div>
+</div>
+<!-- Photo Item 2 -->
+<div class="relative aspect-square rounded-lg overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900">
+<img alt="Crane operation" class="w-full h-full object-cover" data-alt="Worker operating a crane at construction site" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGkkzUWX_iNRpH8wHfNxIMTLwvbBN2YaC7wGdeGD-Dm0Mm8-kVA6PFJO_9o_iaqRdOHCCYtCGIKhCFSq3BKl8UFxhkzHkq-HD3xLB81rOaBdQeL2i1QbW9DNWClVu01-pH_JIURm8JwKmNTXN07SjpoIS8lUsR-ZsVipqi7ycv6wtd5jGF1AfReHiG-QgsZ8luAa9Qqusf5xFmfoOcK694si6DvShEBy8P0W1AlZVN0_GYwGWE3Okdg4DKIhSGp2vHB52d3FZnRJA"/>
+<div class="absolute top-2 right-2 bg-red-500 text-white rounded-full size-6 flex items-center justify-center cursor-pointer shadow-lg">
+<span class="material-symbols-outlined text-sm">close</span>
+</div>
+</div>
+<!-- Photo Item 3 -->
+<div class="relative aspect-square rounded-lg overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900">
+<img alt="Plumbing details" class="w-full h-full object-cover" data-alt="Installation of plumbing pipes in a new building" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCq0dnJZrcJxkEIMA51MnwzMCsy5GTADkju80PwPjblbMlDZcFH1vK4zDwTb5YHC8SrXp-QWosBG3x9w0vfga3SgK-l_U-c0ov5Hsfi-WNQWwoC1_3EvKWTJeYo8VJmUd-_Qcg0LLs2AuyhW3qkWzlAc_vNrNIxQ_y32s6HQMhsKvhS54V-7mLxACWBamohId98VLe2Z01WKn_BQork-_eql0IuRiF4r77gZgUf8JnTb6IBVPlSe0hC9V2fqb61WgUmO1-zCoL8UR8"/>
+<div class="absolute top-2 right-2 bg-red-500 text-white rounded-full size-6 flex items-center justify-center cursor-pointer shadow-lg">
+<span class="material-symbols-outlined text-sm">close</span>
+</div>
+</div>
+<!-- Photo Item 4 -->
+<div class="relative aspect-square rounded-lg overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900">
+<img alt="Safety inspection" class="w-full h-full object-cover" data-alt="Safety officer checking site safety equipment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDD13sjWstODS8obLtCyMdpDcDuPmL6jYVQbWFz6Va0QmlQQnKJB6MKlqrPpfjPhw5QA38EWOq1uobLNS2nasaDIZJ8jQ42mvVnAOdKOBdjWtX2arA1Ml4GbU0pPrzMJnWGov9BpreB3-PVVnp-asgOqADSZ_b_qeHGEadNHK5YEF_GHEHGXg4z-tsjVwyLYFmOGGstjuJD5RUKQ8Y-7DPcmvJuYH1FFEeJpZJqJSFW8-m6CgalfSlzl4Ow6oFZD8YHYVzH9otyca4"/>
+<div class="absolute top-2 right-2 bg-red-500 text-white rounded-full size-6 flex items-center justify-center cursor-pointer shadow-lg">
+<span class="material-symbols-outlined text-sm">close</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="p-5 mt-auto bg-white/50 dark:bg-background-dark/50 backdrop-blur-xl border-t border-slate-200 dark:border-slate-800">
+<!-- Security Warning -->
+<div class="flex items-start gap-3 p-3 mb-5 rounded-lg bg-orange-500/10 border border-orange-500/20">
+<span class="material-symbols-outlined text-orange-500 text-xl">info</span>
+<p class="text-xs text-orange-800 dark:text-orange-200 leading-tight">
+                    Logs are locked after 48 hours. Please ensure all evidence is accurate before submitting.
+                </p>
+</div>
+<button class="w-full h-14 bg-primary hover:bg-primary/90 text-white font-bold rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-primary/25 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined">assignment_turned_in</span>
+                Submit Daily Log
+            </button>
+<button class="w-full mt-3 py-3 text-slate-500 dark:text-slate-400 text-sm font-medium hover:text-slate-700 dark:hover:text-slate-200 transition-colors">
+                Save for Later
+            </button>
+</div>
+<!-- Bottom Safe Area Spacer (iOS) -->
+<div class="h-8 bg-white/50 dark:bg-background-dark/50 backdrop-blur-xl"></div>
+</div>
+</body></html>

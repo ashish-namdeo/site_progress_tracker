@@ -1,0 +1,260 @@
+<% if current_user.admin? %>
+  <% content_for :page_title, "Portfolio Intelligence" %>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm flex flex-col gap-4 group hover:border-primary/30 transition-all">
+      <div class="size-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+        <span class="material-symbols-outlined">construction</span>
+      </div>
+      <div>
+        <span class="text-[10px] text-slate-500 font-black uppercase tracking-widest">Active Operations</span>
+        <div class="flex items-center gap-2 mt-1">
+          <span class="text-3xl font-black font-display text-slate-900"><%= @active_sites_count %></span>
+          <% if @delayed_sites_count.positive? %>
+            <span class="text-[9px] bg-rose-50 text-rose-600 font-black px-2 py-1 rounded-lg border border-rose-100 flex items-center gap-1">
+              <span class="material-symbols-outlined text-[10px] fill-current">emergency</span> <%= @delayed_sites_count %> DELAYS
+            </span>
+          <% end %>
+        </div>
+      </div>
+    </div>
+    
+    <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm flex flex-col gap-4 group hover:border-primary/30 transition-all">
+      <div class="size-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center text-emerald-600 group-hover:bg-emerald-500 group-hover:text-white transition-all">
+        <span class="material-symbols-outlined">payments</span>
+      </div>
+      <div>
+        <span class="text-[10px] text-slate-500 font-black uppercase tracking-widest">Capital Pipeline</span>
+        <div class="flex items-center gap-2 mt-1">
+          <span class="text-2xl font-black font-display text-slate-900">₹<%= number_to_human(@total_outstanding) %></span>
+          <span class="text-[9px] text-slate-400 font-bold uppercase tracking-tighter">Receivable</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm flex flex-col gap-4 group hover:border-primary/30 transition-all">
+      <div class="size-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center text-indigo-600 group-hover:bg-indigo-500 group-hover:text-white transition-all">
+        <span class="material-symbols-outlined">trending_up</span>
+      </div>
+      <div>
+        <span class="text-[10px] text-slate-500 font-black uppercase tracking-widest">Operational Overhead</span>
+        <div class="flex items-center gap-2 mt-1">
+          <span class="text-2xl font-black font-display text-slate-900">₹<%= number_to_human(@total_expenses_month) %></span>
+          <span class="text-[9px] text-emerald-500 font-black uppercase tracking-tighter bg-emerald-50 px-2 rounded">Safe</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm flex flex-col gap-4 group hover:border-primary/30 transition-all">
+      <div class="size-12 rounded-2xl bg-amber-500/10 flex items-center justify-center text-amber-600 group-hover:bg-amber-500 group-hover:text-white transition-all">
+        <span class="material-symbols-outlined">edit_square</span>
+      </div>
+      <div>
+        <span class="text-[10px] text-slate-500 font-black uppercase tracking-widest">Field Compliance</span>
+        <div class="flex flex-col gap-1 mt-1">
+          <span class="text-2xl font-black font-display text-slate-900"><%= @reporting_compliance %>%</span>
+          <div class="h-1 w-full bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full bg-amber-500" style="width: <%= @reporting_compliance %>%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden mb-8">
+    <div class="p-8 border-b border-slate-100 flex items-center justify-between">
+      <div>
+        <h2 class="text-xl font-black text-slate-900 font-display tracking-tight">Project Lifecycle Tracking</h2>
+        <p class="text-xs text-slate-500 font-bold uppercase tracking-wider mt-1">Global Site Progress & Supervisor Status</p>
+      </div>
+      <%= link_to new_admin_site_path, class: "h-12 px-6 bg-slate-900 text-white font-black rounded-2xl flex items-center gap-2 shadow-lg hover:bg-slate-800 transition-all no-underline text-[10px] uppercase tracking-widest" do %>
+        <span class="material-symbols-outlined text-base">add_box</span> Initialize New Site
+      <% end %>
+    </div>
+    
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="bg-slate-50/50">
+            <th class="px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest border-b border-slate-100">Construction Site</th>
+            <th class="px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest border-b border-slate-100">Location</th>
+            <th class="px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest border-b border-slate-100">Assigned Team</th>
+            <th class="px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest border-b border-slate-100">Operational Status</th>
+            <th class="px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest border-b border-slate-100">Target Progress</th>
+            <th class="px-8 py-5 border-b border-slate-100"></th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <% @sites.each do |site| %>
+            <tr class="<%= 'bg-rose-50/20' if site.delayed? %> hover:bg-slate-50/80 transition-colors">
+              <td class="px-8 py-6">
+                <div class="flex flex-col">
+                  <span class="text-sm font-black text-slate-900 font-display"><%= site.name %></span>
+                  <span class="text-[9px] text-slate-400 font-bold uppercase tracking-[0.2em]"><%= site.client_name %></span>
+                </div>
+              </td>
+              <td class="px-8 py-6 text-xs font-bold text-slate-500 tracking-tight">
+                <div class="flex items-center gap-1">
+                  <span class="material-symbols-outlined text-sm opacity-50">location_on</span>
+                  <%= site.location %>
+                </div>
+              </td>
+              <td class="px-8 py-6">
+                 <div class="inline-flex items-center gap-2 px-3 py-1 bg-slate-100 rounded-lg border border-slate-200">
+                   <div class="size-4 rounded-full bg-slate-300 flex items-center justify-center">
+                     <span class="material-symbols-outlined text-[10px] text-white">person</span>
+                   </div>
+                   <span class="text-[10px] font-black text-slate-600 uppercase tracking-tighter"><%= site.supervisor&.name || 'UNASSIGNED' %></span>
+                 </div>
+              </td>
+              <td class="px-8 py-6">
+                <% if site.delayed? %>
+                  <div class="flex items-center gap-2 text-rose-600 bg-rose-50 px-3 py-1 rounded-full border border-rose-100 w-fit">
+                    <span class="material-symbols-outlined text-[10px] fill-current animate-pulse">priority_high</span>
+                    <span class="text-[10px] font-black uppercase tracking-widest">Delayed Log</span>
+                  </div>
+                <% else %>
+                  <div class="flex items-center gap-2 text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100 w-fit">
+                    <span class="material-symbols-outlined text-[10px] fill-current">check_circle</span>
+                    <span class="text-[10px] font-black uppercase tracking-widest">Active Ops</span>
+                  </div>
+                <% end %>
+              </td>
+              <td class="px-8 py-6">
+                <div class="flex flex-col gap-2 w-32">
+                  <div class="flex items-center justify-between text-[10px] font-black text-slate-900">
+                    <span><%= site.progress_percentage %>%</span>
+                    <span class="text-slate-400">Total</span>
+                  </div>
+                  <div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-primary" style="width: <%= site.progress_percentage %>%"></div>
+                  </div>
+                </div>
+              </td>
+              <td class="px-8 py-6 text-right">
+                <%= link_to admin_site_path(site), class: "group inline-flex items-center gap-2 text-primary font-black text-[10px] uppercase tracking-widest no-underline bg-primary/5 hover:bg-primary hover:text-white px-4 py-2 rounded-xl border border-primary/20 transition-all" do %>
+                  Analyze <span class="material-symbols-outlined text-xs group-hover:translate-x-1 transition-transform">chevron_right</span>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+<% else %>
+  <%# Supervisor Mobile Dashboard %>
+  <section class="flex gap-4">
+    <div class="flex-1 rounded-xl glass-card p-5 flex flex-col gap-1">
+      <span class="material-symbols-outlined text-primary mb-2">construction</span>
+      <p class="text-xs text-slate-400 font-medium font-display uppercase tracking-wider">Active Sites</p>
+      <p class="text-2xl font-bold font-display"><%= sprintf('%02d', @sites.count) %></p>
+    </div>
+    <div class="flex-1 rounded-xl glass-card p-5 flex flex-col gap-1">
+      <span class="material-symbols-outlined text-amber-400 mb-2">pending_actions</span>
+      <p class="text-xs text-slate-400 font-medium font-display uppercase tracking-wider">Pending Logs</p>
+      <p class="text-2xl font-bold font-display">--</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-lg font-bold font-display">Quick Actions</h3>
+    </div>
+    <div class="grid grid-cols-2 gap-3">
+      <% if @sites.any? %>
+        <% first_site = @sites.first %>
+        <%= link_to new_site_daily_progress_path(first_site), class: "flex flex-col items-start gap-3 rounded-xl bg-primary p-4 text-white shadow-lg shadow-primary/20 no-underline hover:bg-primary/90 transition-all" do %>
+          <span class="material-symbols-outlined">edit_note</span>
+          <span class="font-semibold text-sm">Daily Log</span>
+        <% end %>
+
+        <%# Report Issue — goes to new daily log (zero qty triggers delay reason) %>
+        <%= link_to new_site_daily_progress_path(first_site, issue: true), class: "flex flex-col items-start gap-3 rounded-xl glass-card p-4 text-slate-200 no-underline hover:bg-slate-800/70 transition-all" do %>
+          <span class="material-symbols-outlined text-amber-400">report_problem</span>
+          <span class="font-semibold text-sm">Report Issue</span>
+        <% end %>
+
+        <%# Site Photo — goes to daily log form (photos uploaded there) %>
+        <%= link_to new_site_daily_progress_path(first_site), class: "flex flex-col items-start gap-3 rounded-xl glass-card p-4 text-slate-200 no-underline hover:bg-slate-800/70 transition-all" do %>
+          <span class="material-symbols-outlined text-primary">add_a_photo</span>
+          <span class="font-semibold text-sm">Site Photo</span>
+        <% end %>
+
+        <%# Site Report PDF %>
+        <%= link_to report_site_path(first_site), target: "_blank", class: "flex flex-col items-start gap-3 rounded-xl glass-card p-4 text-slate-200 no-underline hover:bg-slate-800/70 transition-all" do %>
+          <span class="material-symbols-outlined text-emerald-400">picture_as_pdf</span>
+          <span class="font-semibold text-sm">Site Report</span>
+        <% end %>
+      <% else %>
+        <%# No sites assigned yet %>
+        <div class="col-span-2 flex flex-col items-center justify-center gap-3 rounded-2xl glass-card p-8 text-center border-dashed border border-slate-700">
+          <span class="material-symbols-outlined text-4xl text-slate-600">apartment</span>
+          <p class="text-sm font-bold text-slate-500">No sites assigned yet.</p>
+          <p class="text-xs text-slate-600">Contact your admin to get assigned to a site.</p>
+        </div>
+      <% end %>
+    </div>
+  </section>
+
+  <section>
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-lg font-bold font-display">Assigned Sites</h3>
+      <%= link_to "View All", sites_path, class: "text-sm font-semibold text-primary" %>
+    </div>
+    <div class="flex flex-col gap-3">
+      <% @sites.limit(3).each do |site| %>
+        <div class="flex items-center gap-4 rounded-xl glass-card p-3 group">
+          <div class="h-16 w-16 overflow-hidden rounded-lg bg-slate-800 flex items-center justify-center shrink-0">
+            <% if site.site_map.attached? && site.site_map.content_type.start_with?('image/') %>
+              <%= image_tag site.site_map, class: "h-full w-full object-cover" %>
+            <% else %>
+              <span class="material-symbols-outlined text-slate-600">apartment</span>
+            <% end %>
+          </div>
+          <%= link_to site_path(site), class: "flex-1 overflow-hidden no-underline" do %>
+            <h4 class="truncate font-bold text-slate-100 group-hover:text-primary transition-colors"><%= site.name %></h4>
+            <p class="text-xs text-slate-400 truncate"><%= site.location %></p>
+            <div class="mt-2 flex items-center gap-2">
+              <span class="rounded-full <%= site.delayed? ? 'bg-rose-500/20 text-rose-400' : 'bg-emerald-500/20 text-emerald-400' %> px-2 py-0.5 text-[10px] font-bold uppercase tracking-tight">
+                <%= site.delayed? ? 'Delayed' : 'Active' %>
+              </span>
+              <span class="text-[10px] text-slate-500">• <%= site.progress_percentage %>% Complete</span>
+            </div>
+          <% end %>
+          <div class="flex items-center gap-2 shrink-0">
+            <%= link_to report_site_path(site), target: "_blank",
+                  class: "flex items-center justify-center size-9 rounded-xl bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 transition-all no-underline",
+                  title: "Download PDF Report" do %>
+              <span class="material-symbols-outlined text-sm">picture_as_pdf</span>
+            <% end %>
+            <%= link_to site_path(site), class: "flex items-center justify-center size-9 rounded-xl bg-slate-800 text-slate-400 hover:text-primary transition-all no-underline" do %>
+              <span class="material-symbols-outlined text-sm">chevron_right</span>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </section>
+
+  <section class="mb-4">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-lg font-bold font-display">Admin Instructions</h3>
+    </div>
+    <div class="flex flex-col gap-4 border-l-2 border-primary/30 ml-2 pl-6">
+      <% Instruction.where(site_id: @sites.pluck(:id)).order(created_at: :desc).limit(3).each do |ins| %>
+        <div class="relative">
+          <div class="absolute -left-[31px] top-1 h-3 w-3 rounded-full bg-primary shadow-[0_0_8px_rgba(99,102,241,0.6)]"></div>
+          <p class="text-[10px] font-bold text-primary uppercase tracking-wider"><%= ins.created_at.strftime("%^b %d, %I:%M %p") %></p>
+          <div class="mt-1 rounded-xl glass-card p-4">
+            <p class="text-sm font-medium text-slate-200"><%= ins.message %></p>
+            <p class="mt-2 text-xs text-slate-500 font-medium">— Admin (Site ID: <%= ins.site_id %>)</p>
+          </div>
+        </div>
+      <% end %>
+      <% if Instruction.where(site_id: @sites.pluck(:id)).empty? %>
+        <p class="text-xs text-slate-500">No recent instructions from Admin.</p>
+      <% end %>
+    </div>
+  </section>
+<% end %>

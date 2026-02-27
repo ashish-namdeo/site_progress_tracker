@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>New Daily Log: Work Data</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#6467f2",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101122",
+                    },
+                    fontFamily: {
+                        "display": ["Outfit", "Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Outfit', sans-serif;
+        }
+        .ios-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="relative flex h-auto min-h-screen w-full max-w-[430px] mx-auto flex-col bg-background-light dark:bg-background-dark overflow-x-hidden pb-10">
+<!-- Top Navigation Bar -->
+<div class="sticky top-0 z-50 flex items-center bg-background-light/80 dark:bg-background-dark/80 ios-blur p-4 pb-2 justify-between border-b border-slate-200 dark:border-slate-800">
+<button class="text-slate-900 dark:text-slate-100 flex size-12 shrink-0 items-center justify-start focus:outline-none">
+<span class="material-symbols-outlined">close</span>
+</button>
+<h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-tight flex-1 text-center">New Daily Log</h2>
+<div class="flex w-12 items-center justify-end">
+<button class="text-primary text-base font-bold leading-normal tracking-wide shrink-0">Save</button>
+</div>
+</div>
+<!-- Progress Stepper -->
+<div class="flex w-full flex-row items-center justify-center gap-3 py-6">
+<div class="h-2.5 w-8 rounded-full bg-primary"></div>
+<div class="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-700"></div>
+<div class="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-700"></div>
+</div>
+<!-- Content Header -->
+<div class="px-5 pt-2 pb-6">
+<h3 class="text-slate-900 dark:text-slate-100 tracking-tight text-3xl font-bold leading-tight">Work Data</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm mt-1">Step 1 of 3: General Information</p>
+</div>
+<!-- Form Fields -->
+<form class="flex flex-col gap-6 px-5">
+<!-- Date Field -->
+<label class="flex flex-col w-full">
+<p class="text-slate-700 dark:text-slate-300 text-base font-semibold leading-normal pb-2 px-1">Date</p>
+<div class="flex w-full items-stretch rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 shadow-sm focus-within:ring-2 focus-within:ring-primary/50 transition-all">
+<input class="form-input flex w-full min-w-0 flex-1 border-0 bg-transparent text-slate-900 dark:text-slate-100 h-14 px-4 text-base font-normal leading-normal focus:ring-0" type="date" value="2023-10-27"/>
+<div class="text-slate-400 flex items-center justify-center pr-4 pointer-events-none">
+<span class="material-symbols-outlined">calendar_today</span>
+</div>
+</div>
+</label>
+<!-- Site Selection -->
+<label class="flex flex-col w-full">
+<p class="text-slate-700 dark:text-slate-300 text-base font-semibold leading-normal pb-2 px-1">Site Selection</p>
+<div class="relative group">
+<select class="form-select w-full rounded-xl border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 text-slate-900 dark:text-slate-100 h-14 px-4 text-base font-normal leading-normal focus:ring-2 focus:ring-primary/50 transition-all appearance-none">
+<option disabled="" selected="" value="">Select construction site</option>
+<option value="site-a">Skyline Residency - Block A</option>
+<option value="site-b">Emerald Heights - Sector 4</option>
+<option value="site-c">Metropolitan Bridge Project</option>
+</select>
+<div class="absolute inset-y-0 right-4 flex items-center pointer-events-none text-slate-400">
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</div>
+</label>
+<!-- Work Category -->
+<label class="flex flex-col w-full">
+<p class="text-slate-700 dark:text-slate-300 text-base font-semibold leading-normal pb-2 px-1">Work Category</p>
+<div class="relative group">
+<select class="form-select w-full rounded-xl border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 text-slate-900 dark:text-slate-100 h-14 px-4 text-base font-normal leading-normal focus:ring-2 focus:ring-primary/50 transition-all appearance-none">
+<option disabled="" selected="" value="">Select category</option>
+<option value="excavation">Excavation</option>
+<option value="rcc">RCC (Reinforced Cement Concrete)</option>
+<option value="brickwork">Brickwork &amp; Masonry</option>
+<option value="electrical">Electrical Fitting</option>
+<option value="finishing">Finishing &amp; Paints</option>
+</select>
+<div class="absolute inset-y-0 right-4 flex items-center pointer-events-none text-slate-400">
+<span class="material-symbols-outlined">category</span>
+</div>
+</div>
+</label>
+<!-- Quantity Completed -->
+<label class="flex flex-col w-full">
+<p class="text-slate-700 dark:text-slate-300 text-base font-semibold leading-normal pb-2 px-1">Quantity Completed</p>
+<div class="flex w-full items-stretch rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 shadow-sm focus-within:ring-2 focus-within:ring-primary/50 transition-all">
+<input class="form-input flex w-full min-w-0 flex-1 border-0 bg-transparent text-slate-900 dark:text-slate-100 h-14 px-4 text-base font-normal leading-normal focus:ring-0" placeholder="Enter amount" type="number" value="0"/>
+<div class="text-slate-500 font-medium flex items-center justify-center px-4 bg-slate-50 dark:bg-slate-800/50 border-l border-slate-200 dark:border-slate-800">
+                        Units
+                    </div>
+</div>
+</label>
+<!-- Conditional Delay Reason (Quantity is 0) -->
+<div class="flex flex-col w-full animate-in fade-in duration-300">
+<div class="flex items-center gap-2 pb-2 px-1">
+<span class="material-symbols-outlined text-red-500 text-sm">warning</span>
+<p class="text-red-600 dark:text-red-400 text-base font-semibold leading-normal">Delay Reason</p>
+</div>
+<textarea class="form-textarea w-full rounded-xl border-red-200 dark:border-red-900/30 bg-red-50 dark:bg-red-900/10 text-slate-900 dark:text-slate-100 p-4 text-base font-normal leading-normal focus:ring-2 focus:ring-red-500/20 focus:border-red-300 transition-all resize-none" placeholder="Explain why the work was delayed..." rows="4"></textarea>
+<div class="flex gap-2 mt-3 overflow-x-auto no-scrollbar py-1">
+<button class="px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-red-200 dark:border-red-900/30 text-xs font-medium text-red-600 dark:text-red-400 whitespace-nowrap" type="button">Material Shortage</button>
+<button class="px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-red-200 dark:border-red-900/30 text-xs font-medium text-red-600 dark:text-red-400 whitespace-nowrap" type="button">Weather Issues</button>
+<button class="px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-red-200 dark:border-red-900/30 text-xs font-medium text-red-600 dark:text-red-400 whitespace-nowrap" type="button">Labor Unavailability</button>
+</div>
+</div>
+<!-- Action Button -->
+<div class="mt-4 pb-12">
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-xl shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-2 group" type="button">
+                    Continue to Photos
+                    <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</form>
+</div>
+</body></html>

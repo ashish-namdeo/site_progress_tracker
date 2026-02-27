@@ -1,0 +1,50 @@
+<% content_for :page_title, "Assigned Sites" %>
+
+<div class="flex flex-col gap-4 mt-2">
+  <% if @sites.empty? %>
+    <div class="rounded-2xl glass-card p-12 flex flex-col items-center justify-center text-center gap-4">
+      <span class="material-symbols-outlined text-6xl text-slate-700">apartment</span>
+      <div>
+        <h3 class="text-white font-bold text-lg">No assigned sites</h3>
+        <p class="text-slate-500 text-sm">Please contact your administrator for project assignments.</p>
+      </div>
+    </div>
+  <% end %>
+
+  <% @sites.each do |site| %>
+    <%= link_to site_path(site), class: "flex items-center gap-4 rounded-2xl glass-card p-4 no-underline group active:scale-[0.98] transition-all" do %>
+      <div class="h-20 w-20 overflow-hidden rounded-xl bg-slate-800 flex items-center justify-center shrink-0">
+        <% if site.site_map.attached? && site.site_map.content_type.start_with?('image/') %>
+          <%= image_tag site.site_map, class: "h-full w-full object-cover" %>
+        <% else %>
+          <span class="material-symbols-outlined text-slate-600 text-3xl">construction</span>
+        <% end %>
+      </div>
+      
+      <div class="flex-1 overflow-hidden">
+        <div class="flex items-center justify-between mb-1">
+          <h4 class="truncate font-bold text-slate-100 group-hover:text-primary transition-colors text-lg"><%= site.name %></h4>
+          <% if site.delayed? %>
+            <span class="rounded-full bg-rose-500/20 px-2 py-0.5 text-[9px] font-bold uppercase tracking-widest text-rose-400 border border-rose-500/20">Delayed</span>
+          <% end %>
+        </div>
+        
+        <p class="text-xs text-slate-400 truncate flex items-center gap-1">
+          <span class="material-symbols-outlined text-xs">location_on</span> <%= site.location %>
+        </p>
+
+        <div class="mt-3">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Progress</span>
+            <span class="text-[10px] text-white font-bold"><%= site.progress_percentage %>%</span>
+          </div>
+          <div class="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-primary to-indigo-400 rounded-full shadow-[0_0_8px_rgba(99,102,241,0.5)]" style="width: <%= site.progress_percentage %>%;"></div>
+          </div>
+        </div>
+      </div>
+      
+      <span class="material-symbols-outlined text-slate-600 group-hover:text-primary group-hover:translate-x-1 transition-all">chevron_right</span>
+    <% end %>
+  <% end %>
+</div>

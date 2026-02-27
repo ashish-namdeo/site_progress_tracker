@@ -1,0 +1,173 @@
+<%= form_with(model: [@site, daily_progress], local: true, class: "flex flex-col gap-6") do |f| %>
+  <% if daily_progress.errors.any? %>
+    <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-sm flex items-start gap-3">
+      <span class="material-symbols-outlined">error</span>
+      <ul class="list-none p-0 m-0 flex flex-col gap-1">
+        <% daily_progress.errors.full_messages.each do |msg| %>
+          <li class="flex items-center gap-2"><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%# Progress Stepper %>
+  <div class="flex w-full flex-row items-center justify-center gap-3 py-2">
+    <div class="h-2 w-8 rounded-full bg-primary shadow-[0_0_8px_rgba(99,102,241,0.4)]"></div>
+    <div class="h-2 w-8 rounded-full bg-slate-700"></div>
+    <div class="h-2 w-8 rounded-full bg-slate-700"></div>
+  </div>
+
+  <%# Section 1: Basic Info %>
+  <div class="glass-card rounded-3xl p-6 flex flex-col gap-5">
+    <h3 class="text-[10px] text-slate-400 font-black uppercase tracking-widest flex items-center gap-2">
+      <span class="material-symbols-outlined text-sm text-primary">assignment</span> Log Entry
+    </h3>
+
+    <div class="grid grid-cols-1 gap-4" style="grid-template-columns: 1fr 1fr;">
+      <div class="flex flex-col gap-2">
+        <%= f.label :date, class: "text-slate-300 text-xs font-bold px-1 uppercase tracking-widest" %>
+        <div class="relative flex items-center">
+          <%= f.date_field :date, class: "w-full rounded-xl border border-slate-700 bg-slate-900/80 text-slate-100 h-14 px-4 pr-12 text-base focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all", value: daily_progress.date || Date.today, style: "color-scheme: dark;" %>
+          <span class="material-symbols-outlined absolute right-4 text-slate-500 pointer-events-none text-sm">calendar_today</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <%= f.label :work_type, "Work Type", class: "text-slate-300 text-xs font-bold px-1 uppercase tracking-widest" %>
+        <div class="relative">
+          <%= f.select :work_type, ['Excavation', 'Foundation', 'RCC', 'Masonry', 'Plumbing', 'Electrical', 'Painting', 'Flooring'], { prompt: 'Select Type' }, { class: "w-full rounded-xl border border-slate-700 bg-slate-900/80 text-slate-100 h-14 px-4 pr-12 text-base focus:ring-2 focus:ring-primary/50 transition-all appearance-none" } %>
+          <span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none text-sm">expand_more</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <%= f.label :description, class: "text-slate-300 text-xs font-bold px-1 uppercase tracking-widest" %>
+      <%= f.text_area :description, class: "w-full rounded-xl border border-slate-700 bg-slate-900/80 text-slate-100 p-4 text-sm focus:ring-2 focus:ring-primary/50 transition-all resize-none", rows: 3, placeholder: "Describe today's progress..." %>
+    </div>
+  </div>
+
+  <%# Section 2: Work Metrics %>
+  <div class="glass-card rounded-3xl p-6 flex flex-col gap-5">
+    <h3 class="text-[10px] text-slate-400 font-black uppercase tracking-widest flex items-center gap-2">
+      <span class="material-symbols-outlined text-sm text-primary">analytics</span> Work Metrics
+    </h3>
+
+    <div class="grid gap-4" style="grid-template-columns: 1fr 1fr 1fr;">
+      <div class="flex flex-col gap-2">
+        <%= f.label :quantity_completed, "Quantity", class: "text-slate-300 text-[10px] font-black px-1 uppercase tracking-widest" %>
+        <div class="flex items-stretch rounded-xl overflow-hidden border border-slate-700 bg-slate-900/80 focus-within:ring-2 focus-within:ring-primary/50 transition-all">
+          <%= f.number_field :quantity_completed, step: :any, class: "w-full border-0 bg-transparent text-slate-100 h-14 px-4 text-base focus:ring-0 focus:outline-none", id: "qty_input" %>
+          <div class="text-slate-400 font-black flex items-center justify-center px-3 bg-slate-800/60 border-l border-slate-700 text-[10px] uppercase tracking-wider shrink-0"><%= @site.unit %></div>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <%= f.label :labor_count, "Labor Count", class: "text-slate-300 text-[10px] font-black px-1 uppercase tracking-widest" %>
+        <%= f.number_field :labor_count, class: "w-full rounded-xl border border-slate-700 bg-slate-900/80 text-slate-100 h-14 px-4 text-base focus:ring-2 focus:ring-primary/50 transition-all" %>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <%= f.label :machine_hours, "Machine Hrs", class: "text-slate-300 text-[10px] font-black px-1 uppercase tracking-widest" %>
+        <%= f.number_field :machine_hours, step: :any, class: "w-full rounded-xl border border-slate-700 bg-slate-900/80 text-slate-100 h-14 px-4 text-base focus:ring-2 focus:ring-primary/50 transition-all" %>
+      </div>
+    </div>
+
+    <%# Delay Reason (conditional) %>
+    <div id="delay_section" class="flex flex-col gap-3 p-4 rounded-2xl bg-rose-900/20 border border-rose-500/20" style="display: none;">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-rose-400 text-sm">warning</span>
+        <%= f.label :delay_reason, "Delay Reason", class: "text-rose-400 text-xs font-black uppercase tracking-widest" %>
+      </div>
+      <div class="relative">
+        <%= f.select :delay_reason, ['Rain', 'Material not available', 'Labor shortage', 'Machine breakdown', 'Client hold'], { include_blank: 'Select Reason' }, { class: "w-full rounded-xl border border-rose-700/40 bg-rose-950/30 text-slate-100 h-14 px-4 text-base focus:ring-2 focus:ring-rose-500/30 appearance-none" } %>
+        <span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-rose-400 pointer-events-none text-sm">expand_more</span>
+      </div>
+    </div>
+  </div>
+
+  <%# Section 3: Expense Data %>
+  <div class="glass-card rounded-3xl p-6 flex flex-col gap-5">
+    <h3 class="text-[10px] text-slate-400 font-black uppercase tracking-widest flex items-center gap-2">
+      <span class="material-symbols-outlined text-sm text-primary">payments</span> Expense Data (₹)
+    </h3>
+    <div class="grid grid-cols-2 gap-4">
+      <div class="flex flex-col gap-2">
+        <%= f.label :labor_cost, "Labor Wages", class: "text-slate-400 text-[10px] font-black uppercase tracking-widest px-1" %>
+        <%= f.number_field :labor_cost, class: "w-full rounded-xl border border-slate-700 bg-slate-900/80 text-slate-100 h-12 px-4 text-sm focus:ring-2 focus:ring-primary/50 transition-all" %>
+      </div>
+      <div class="flex flex-col gap-2">
+        <%= f.label :machine_cost, "Machine / Fuel", class: "text-slate-400 text-[10px] font-black uppercase tracking-widest px-1" %>
+        <%= f.number_field :machine_cost, class: "w-full rounded-xl border border-slate-700 bg-slate-900/80 text-slate-100 h-12 px-4 text-sm focus:ring-2 focus:ring-primary/50 transition-all" %>
+      </div>
+      <div class="flex flex-col gap-2">
+        <%= f.label :material_cost, "Materials", class: "text-slate-400 text-[10px] font-black uppercase tracking-widest px-1" %>
+        <%= f.number_field :material_cost, class: "w-full rounded-xl border border-slate-700 bg-slate-900/80 text-slate-100 h-12 px-4 text-sm focus:ring-2 focus:ring-primary/50 transition-all" %>
+      </div>
+      <div class="flex flex-col gap-2">
+        <%= f.label :other_cost, "Miscellaneous", class: "text-slate-400 text-[10px] font-black uppercase tracking-widest px-1" %>
+        <%= f.number_field :other_cost, class: "w-full rounded-xl border border-slate-700 bg-slate-900/80 text-slate-100 h-12 px-4 text-sm focus:ring-2 focus:ring-primary/50 transition-all" %>
+      </div>
+    </div>
+  </div>
+
+  <%# Section 4: Photo Proof %>
+  <div class="glass-card rounded-3xl p-6 flex flex-col gap-5">
+    <h3 class="text-[10px] text-slate-400 font-black uppercase tracking-widest flex items-center gap-2">
+      <span class="material-symbols-outlined text-sm text-primary">photo_library</span> Evidence — Photo Proof
+    </h3>
+
+    <label class="relative flex flex-col items-center justify-center h-36 rounded-2xl border-2 border-dashed border-primary/30 bg-primary/5 cursor-pointer hover:bg-primary/10 hover:border-primary/50 transition-all group">
+      <span class="material-symbols-outlined text-5xl text-primary/60 group-hover:text-primary group-hover:scale-110 transition-all">add_a_photo</span>
+      <span class="text-primary font-bold text-sm mt-2">Upload Progress Photos</span>
+      <span class="text-slate-500 text-[10px] mt-1 uppercase tracking-widest">Required for audit verification</span>
+      <%= f.file_field :photos_upload, multiple: true, class: "absolute inset-0 opacity-0 cursor-pointer w-full h-full" %>
+    </label>
+
+    <% if daily_progress.photos.any? %>
+      <div class="grid grid-cols-4 gap-3">
+        <% daily_progress.photos.each do |photo| %>
+          <div class="relative aspect-square rounded-xl overflow-hidden border border-slate-700">
+            <%= image_tag photo.image, class: "w-full h-full object-cover" if photo.image.attached? %>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+
+  <% if current_user.admin? && !daily_progress.new_record? %>
+    <div class="p-4 rounded-2xl bg-primary/5 border border-primary/10 flex items-center gap-4">
+      <%= check_box_tag :admin_override, "1", false, class: "size-5 rounded border-slate-700 bg-slate-900 text-primary focus:ring-primary" %>
+      <%= label_tag :admin_override, "Admin Override — Allow edits past 48h limit", class: "text-sm text-slate-300 font-medium" %>
+    </div>
+  <% end %>
+
+  <%# Submit area %>
+  <div class="flex flex-col gap-3 pb-4">
+    <%= f.submit (daily_progress.new_record? ? "Submit Daily Log" : "Update Log"), class: "w-full h-14 bg-primary hover:bg-primary/90 text-white font-black rounded-2xl shadow-lg shadow-primary/25 transition-all active:scale-[0.98] cursor-pointer uppercase tracking-widest text-[10px]" %>
+    <%= link_to "Cancel", site_path(@site), class: "w-full py-3 text-slate-500 font-bold text-center hover:text-slate-300 transition-colors text-sm no-underline" %>
+  </div>
+<% end %>
+
+<script>
+  document.addEventListener("turbo:load", function() {
+    const qtyInput = document.getElementById("qty_input");
+    const delaySection = document.getElementById("delay_section");
+
+    if (qtyInput && delaySection) {
+      const toggleDelay = () => {
+        const val = parseFloat(qtyInput.value);
+        if (isNaN(val) || val <= 0 || qtyInput.value === "") {
+          delaySection.style.display = "flex";
+          delaySection.style.flexDirection = "column";
+        } else {
+          delaySection.style.display = "none";
+        }
+      };
+      qtyInput.addEventListener("input", toggleDelay);
+      toggleDelay();
+    }
+  });
+</script>
+
+

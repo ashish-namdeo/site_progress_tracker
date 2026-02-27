@@ -1,0 +1,4 @@
+en:
+  devise:
+    failure:
+      account_inactive: "Your account is currently deactivated. Please contact the administrator."

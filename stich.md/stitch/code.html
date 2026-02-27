@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Supervisor Dashboard - TrackProgress</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#6366f1",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#0a0a16",
+                        "card-dark": "#16162a",
+                    },
+                    fontFamily: {
+                        "display": ["Outfit", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .glass-card {
+            background: rgba(22, 22, 42, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(99, 102, 241, 0.1);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden pb-24">
+<header class="flex items-center justify-between p-6 pt-8">
+<div class="flex items-center gap-3">
+<div class="size-12 rounded-full border-2 border-primary/30 p-0.5">
+<img alt="Supervisor Avatar" class="size-full rounded-full object-cover" data-alt="Profile photo of a construction site supervisor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAOMZZs5YxzeU3Rd2uTzhvbp4eTgi6s2jvdY4Y0IGSF_yDS2EuIG2i4G3ESkYbNui2BksjQZ-DPdvJQb4uJU9upwgKkiRNme6m_daT63QsBOHy_JPeaHLXZ2uqtIPpheGIgImBgXkUX2YRQMMqraK2V8Z9aL6u6ERWfCxCBu-rr62kz94akIlvp2UCLLu9h_9j6jw93pINI1miFRVitVaZqstvWSyNiJEFolJuncWnINYlxNOv7y93X_u6-E1lwVI4HqdTWA7O5M0"/>
+</div>
+<div>
+<p class="text-xs text-slate-400 font-medium uppercase tracking-wider">Field Supervisor</p>
+<h1 class="text-xl font-bold text-slate-900 dark:text-white">Alex Rivera</h1>
+</div>
+</div>
+<button class="relative flex size-10 items-center justify-center rounded-xl bg-slate-200 dark:bg-card-dark text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 flex h-2 w-2 rounded-full bg-primary"></span>
+</button>
+</header>
+<main class="flex flex-col gap-6 px-6">
+<section class="flex gap-4">
+<div class="flex-1 rounded-xl glass-card p-5 flex flex-col gap-1">
+<span class="material-symbols-outlined text-primary mb-2">construction</span>
+<p class="text-sm text-slate-400 font-medium">Active Sites</p>
+<p class="text-2xl font-bold">04</p>
+</div>
+<div class="flex-1 rounded-xl glass-card p-5 flex flex-col gap-1">
+<span class="material-symbols-outlined text-amber-400 mb-2">pending_actions</span>
+<p class="text-sm text-slate-400 font-medium">Pending Logs</p>
+<p class="text-2xl font-bold">12</p>
+</div>
+</section>
+<section>
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-bold">Quick Actions</h3>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<button class="flex flex-col items-start gap-3 rounded-xl bg-primary p-4 text-white shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined">edit_note</span>
+<span class="font-semibold text-sm">Daily Log</span>
+</button>
+<button class="flex flex-col items-start gap-3 rounded-xl glass-card p-4 text-slate-200">
+<span class="material-symbols-outlined text-primary">report_problem</span>
+<span class="font-semibold text-sm">Report Issue</span>
+</button>
+<button class="flex flex-col items-start gap-3 rounded-xl glass-card p-4 text-slate-200">
+<span class="material-symbols-outlined text-primary">add_a_photo</span>
+<span class="font-semibold text-sm">Site Photo</span>
+</button>
+<button class="flex flex-col items-start gap-3 rounded-xl glass-card p-4 text-slate-200">
+<span class="material-symbols-outlined text-primary">health_and_safety</span>
+<span class="font-semibold text-sm">Safety Check</span>
+</button>
+</div>
+</section>
+<section>
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-bold">Assigned Sites</h3>
+<button class="text-sm font-semibold text-primary">View All</button>
+</div>
+<div class="flex flex-col gap-3">
+<div class="flex items-center gap-4 rounded-xl glass-card p-3">
+<div class="h-16 w-16 overflow-hidden rounded-lg">
+<img alt="Site thumbnail" class="h-full w-full object-cover" data-alt="Construction site overview with structural steel" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1h2fVD1W0gvxgLckaUgaj-5LFBuGyE-gfae1ikIAL08l5VSDR-M8mlXDM3D8yH25_Nh883u2-hrxdfLo0aCOOlOREhUcQQNpR5nPzLEx6qe9OxXHbI1Pjhq2IMx_-TtwTNlFYQLb5t44mIYZgFdF8f_lL9Bpk6KDfytwgrfSlMc1_6bEVqBTItSrOMxD7jaV7gOnsWGbgSKZQHcW0Ti2Es-6EOktjbDkhAnbNJ9HAHG9ndgRadqN1WvNnsVMSLs_y-3UDyzNtOg4"/>
+</div>
+<div class="flex-1 overflow-hidden">
+<h4 class="truncate font-bold text-slate-100">Skyline Residences</h4>
+<p class="text-xs text-slate-400">Sector 42, North Wing</p>
+<div class="mt-2 flex items-center gap-2">
+<span class="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-tight text-emerald-400">Active</span>
+<span class="text-[10px] text-slate-500">• Updated 2h ago</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-500">chevron_right</span>
+</div>
+<div class="flex items-center gap-4 rounded-xl glass-card p-3">
+<div class="h-16 w-16 overflow-hidden rounded-lg">
+<img alt="Site thumbnail" class="h-full w-full object-cover" data-alt="Architectural building site under clear sky" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4dtNrBcVfYqdYAkam2gpbX531ckJOo5NuC7MQwEdUNjiykG0P3hmsJ6aorLdMRLrtaKbDQAzJJyE1waeZlwBUQDAy-9vcCqFg_hURKwecIc925EPKaFiS_9HHH1DjeZs4_mb_08bNK3QtCBSrVwM5_HneRYuG4t-5o2MTWrWSMjfzisUZnK6b0I55UqjEJBVtQkV2Ngf6TU_KLZqcBl9bphGOq19gpBaduOYp5Im-HksXhLngoCqgYwjoRAR5z_KShHYTD7DmJX0"/>
+</div>
+<div class="flex-1 overflow-hidden">
+<h4 class="truncate font-bold text-slate-100">Grand Plaza Mall</h4>
+<p class="text-xs text-slate-400">Downtown District</p>
+<div class="mt-2 flex items-center gap-2">
+<span class="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-tight text-emerald-400">Active</span>
+<span class="text-[10px] text-slate-500">• Updated 5h ago</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-500">chevron_right</span>
+</div>
+</div>
+</section>
+<section class="mb-4">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-bold">Admin Instructions</h3>
+</div>
+<div class="flex flex-col gap-4 border-l-2 border-primary/30 ml-2 pl-6">
+<div class="relative">
+<div class="absolute -left-[31px] top-1 h-3 w-3 rounded-full bg-primary"></div>
+<p class="text-[10px] font-bold text-primary uppercase">Today, 09:15 AM</p>
+<div class="mt-1 rounded-xl glass-card p-4">
+<p class="text-sm font-medium text-slate-200">Please prioritize the concrete pour for Slab B on Skyline Residences. Weather forecast shows rain by 4 PM.</p>
+<p class="mt-2 text-xs text-slate-500 font-medium">— Marcus (Senior Admin)</p>
+</div>
+</div>
+<div class="relative">
+<div class="absolute -left-[31px] top-1 h-3 w-3 rounded-full bg-slate-600"></div>
+<p class="text-[10px] font-bold text-slate-500 uppercase">Yesterday, 04:30 PM</p>
+<div class="mt-1 rounded-xl glass-card p-4">
+<p class="text-sm font-medium text-slate-200">Weekly safety audit scheduled for Thursday. Ensure all PPE logs are updated.</p>
+<p class="mt-2 text-xs text-slate-500 font-medium">— Sarah (Compliance)</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<nav class="fixed bottom-0 left-0 right-0 z-50 flex items-center justify-around border-t border-slate-800 bg-[#0a0a16]/90 p-4 backdrop-blur-xl">
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">dashboard</span>
+<span class="text-[10px] font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined">apartment</span>
+<span class="text-[10px] font-medium">Sites</span>
+</a>
+<div class="relative -top-8">
+<button class="flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-lg shadow-primary/40">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</div>
+<a class="flex flex-col items-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="text-[10px] font-medium">Logs</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</a>
+</nav>
+</div>
+</body></html>

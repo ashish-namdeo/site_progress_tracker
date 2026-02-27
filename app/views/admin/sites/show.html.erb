@@ -1,0 +1,221 @@
+<% content_for :page_title, @site.name %>
+<% content_for :top_bar_actions do %>
+  <%= link_to report_admin_site_path(@site), class: "h-10 px-4 bg-white border border-slate-200 text-slate-700 font-bold rounded-xl flex items-center gap-2 hover:bg-slate-50 transition-all no-underline text-sm", target: "_blank" do %>
+    <span class="material-symbols-outlined text-lg">file_save</span> Report
+  <% end %>
+  <%= link_to edit_admin_site_path(@site), class: "h-10 px-4 bg-primary text-white font-bold rounded-xl flex items-center gap-2 shadow-lg shadow-primary/25 hover:bg-primary/90 transition-all no-underline text-sm" do %>
+    <span class="material-symbols-outlined text-lg">edit</span> Edit Site
+  <% end %>
+<% end %>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+  <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col gap-2">
+    <span class="text-[10px] text-slate-500 font-black uppercase tracking-widest">Overall Progress</span>
+    <div class="flex items-end gap-2 text-primary">
+      <span class="text-3xl font-black font-display"><%= @site.progress_percentage %>%</span>
+    </div>
+    <div class="h-1.5 w-full bg-slate-100 rounded-full mt-2 overflow-hidden">
+      <div class="h-full bg-primary" style="width: <%= @site.progress_percentage %>%"></div>
+    </div>
+  </div>
+  
+  <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col gap-2">
+    <span class="text-[10px] text-slate-500 font-black uppercase tracking-widest">Labor Productivity</span>
+    <div class="flex items-baseline gap-1">
+      <span class="text-3xl font-black font-display text-slate-900"><%= @site.labor_productivity %></span>
+      <span class="text-xs text-slate-400 font-bold"><%= @site.unit %>/labor</span>
+    </div>
+    <p class="text-[10px] text-emerald-600 font-bold flex items-center gap-1 mt-1">
+      <span class="material-symbols-outlined text-xs">group</span> Total: <%= @site.daily_progresses.sum(:labor_count) %> labor
+    </p>
+  </div>
+  
+  <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col gap-2">
+    <span class="text-[10px] text-slate-500 font-black uppercase tracking-widest">Total Expenses</span>
+    <div class="flex items-baseline gap-1">
+      <span class="text-3xl font-black font-display text-slate-900">₹<%= number_to_human(@site.total_expenses) %></span>
+    </div>
+    <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider mt-1">
+      Received: ₹<%= number_to_human(@site.payment_received || 0) %>
+    </p>
+  </div>
+  
+  <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col gap-2">
+    <span class="text-[10px] text-slate-500 font-black uppercase tracking-widest">Cash Flow</span>
+    <% status = @site.payment_received.to_f >= @site.total_expenses ? 'Positive' : 'Negative' %>
+    <div class="flex items-center gap-2">
+      <span class="text-2xl font-black font-display <%= status == 'Positive' ? 'text-emerald-500' : 'text-rose-500' %>">
+        <%= status.upcase %>
+      </span>
+      <span class="material-symbols-outlined <%= status == 'Positive' ? 'text-emerald-500' : 'text-rose-500' %>">
+        <%= status == 'Positive' ? 'trending_up' : 'trending_down' %>
+      </span>
+    </div>
+    <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider mt-1">
+      Net: ₹<%= number_to_human(@site.estimated_profit) %>
+    </p>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+  <div class="lg:col-span-2 flex flex-col gap-6">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="p-6 border-b border-slate-100 flex items-center justify-between">
+        <h2 class="text-lg font-black text-slate-900 font-display">Execution Logs</h2>
+        <%= link_to "View Site Report", report_admin_site_path(@site), class: "text-primary text-xs font-black uppercase tracking-widest no-underline" %>
+      </div>
+      
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-50/50">
+              <th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Date</th>
+              <th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Activity</th>
+              <th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest text-right">Qty</th>
+              <th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest text-right">Cost (₹)</th>
+              <th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest text-center">Visuals</th>
+              <th class="px-6 py-4"></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            <% @daily_progresses.each do |dp| %>
+              <tr class="<%= 'bg-rose-50/30' if dp.quantity_completed.to_f.zero? %> hover:bg-slate-50 transition-colors">
+                <td class="px-6 py-4 text-sm font-bold text-slate-900"><%= dp.date&.strftime("%b %d") %></td>
+                <td class="px-6 py-4">
+                  <div class="text-sm font-bold text-slate-900"><%= dp.work_type %></div>
+                  <% if dp.delay_reason.present? %>
+                    <div class="text-[9px] text-rose-500 font-black uppercase mt-0.5 flex items-center gap-1">
+                      <span class="material-symbols-outlined text-[10px]">warning</span> <%= dp.delay_reason %>
+                    </div>
+                  <% end %>
+                </td>
+                <td class="px-6 py-4 text-sm font-black text-slate-900 text-right"><%= dp.quantity_completed %><span class="text-[10px] text-slate-400 ml-1 uppercase"><%= @site.unit %></span></td>
+                <td class="px-6 py-4 text-sm font-black text-slate-900 text-right">₹<%= number_with_delimiter(dp.total_cost&.round) %></td>
+                <td class="px-6 py-4 text-center">
+                  <div class="inline-flex items-center gap-1 text-primary bg-primary/5 px-2 py-1 rounded-lg">
+                    <span class="material-symbols-outlined text-sm">photo_library</span>
+                    <span class="text-xs font-black"><%= dp.photos.count %></span>
+                  </div>
+                </td>
+                <td class="px-6 py-4 text-right">
+                  <%= link_to site_daily_progress_path(@site, dp), class: "text-slate-300 hover:text-primary transition-colors no-underline" do %>
+                    <span class="material-symbols-outlined">chevron_right</span>
+                  <% end %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-6">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col gap-6">
+      <div class="flex items-center justify-between">
+        <div class="flex flex-col">
+          <span class="text-[10px] text-slate-400 font-black uppercase tracking-widest">Site Supervisor</span>
+          <h2 class="text-base font-black text-slate-900 font-display"><%= @site.supervisor&.name || 'Unassigned' %></h2>
+        </div>
+        <span class="rounded-full bg-primary/10 px-3 py-1 text-[10px] font-black uppercase text-primary tracking-wider border border-primary/10">Active</span>
+      </div>
+      
+      <div class="space-y-4">
+        <h3 class="text-[10px] text-slate-400 font-black uppercase tracking-widest flex items-center gap-2">
+          <span class="material-symbols-outlined text-sm">message</span> Post Instruction
+        </h3>
+        <%= form_with(model: [:admin, @site, @instruction], local: true, class: "flex flex-col gap-3") do |f| %>
+          <%= f.text_area :message, class: "w-full rounded-xl border-slate-200 bg-slate-50 text-slate-900 p-4 text-sm focus:ring-2 focus:ring-primary/50 transition-all", placeholder: "Type instructions for the field...", rows: 3 %>
+          <%= f.submit "Broadcast to Supervisor", class: "w-full h-11 bg-slate-900 text-white font-bold rounded-xl shadow-lg hover:bg-slate-800 transition-all text-sm" %>
+        <% end %>
+      </div>
+      
+      <div class="space-y-4 pt-4 border-t border-slate-100">
+        <h3 class="text-[10px] text-slate-400 font-black uppercase tracking-widest flex items-center gap-2">
+          <span class="material-symbols-outlined text-sm">history</span> History
+        </h3>
+        <div class="space-y-3 max-height-[300px] overflow-y-auto pr-1">
+          <% @site.instructions.order(created_at: :desc).limit(5).each do |ins| %>
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <p class="text-sm font-medium text-slate-700 leading-snug"><%= ins.message %></p>
+              <p class="text-[9px] text-slate-400 font-bold mt-2 uppercase tracking-tight text-right"><%= ins.created_at.strftime("%^b %d, %I:%M %p") %></p>
+            </div>
+          <% end %>
+          <% if @site.instructions.empty? %>
+            <p class="text-xs text-slate-400 text-center py-4">No instruction history.</p>
+          <% end %>
+        </div>
+      </div>
+    </div>
+    
+    <div class="bg-slate-900 rounded-2xl p-6 text-white shadow-xl shadow-slate-900/20 flex flex-col gap-6">
+      <h2 class="text-base font-black font-display flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary">payments</span> Commercial Overview
+      </h2>
+      <div class="space-y-4">
+        <div class="flex justify-between items-center py-3 border-b border-white/10">
+          <span class="text-xs text-slate-400 font-bold uppercase tracking-wider">Contract</span>
+          <span class="font-black text-white">₹<%= number_with_delimiter(@site.contract_value&.round) %></span>
+        </div>
+        <div class="flex justify-between items-center py-3 border-b border-white/10">
+          <span class="text-xs text-slate-400 font-bold uppercase tracking-wider">Received</span>
+          <span class="font-black text-emerald-400">₹<%= number_with_delimiter(@site.payment_received&.round || 0) %></span>
+        </div>
+        <div class="flex justify-between items-center py-3">
+          <span class="text-xs text-slate-400 font-bold uppercase tracking-wider">Outstanding</span>
+          <span class="font-black text-rose-400">₹<%= number_with_delimiter(@site.outstanding_receivable.round) %></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-6">
+      <h2 class="text-base font-black text-slate-900 font-display flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary">folder_open</span> Project Refs
+      </h2>
+      
+      <div class="space-y-6">
+        <div class="space-y-3">
+          <h4 class="text-[10px] text-slate-400 font-black uppercase tracking-widest flex items-center gap-1">Site Map / Layout</h4>
+          <% if @site.site_map.attached? %>
+            <div class="rounded-xl overflow-hidden border border-slate-100 group relative">
+              <% if @site.site_map.content_type.start_with?('image/') %>
+                <%= image_tag @site.site_map, class: "w-full h-auto block" %>
+              <% else %>
+                <div class="p-8 text-center bg-slate-50 flex flex-col items-center gap-2">
+                  <span class="material-symbols-outlined text-3xl text-slate-400">picture_as_pdf</span>
+                  <p class="text-[10px] font-bold text-slate-500 truncate w-full"><%= @site.site_map.filename %></p>
+                </div>
+              <% end %>
+            </div>
+            <%= link_to url_for(@site.site_map), class: "w-full h-10 border border-slate-200 text-slate-700 font-bold rounded-xl flex items-center justify-center gap-2 text-xs no-underline hover:bg-slate-50", target: "_blank" do %>
+              <span class="material-symbols-outlined text-sm">fullscreen</span> Full Map
+            <% end %>
+          <% end %>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="text-[10px] text-slate-400 font-black uppercase tracking-widest flex items-center gap-1">Execution Sketch</h4>
+          <% if @site.site_sketch.attached? %>
+            <div class="rounded-xl overflow-hidden border border-slate-100">
+              <% if @site.site_sketch.content_type.start_with?('image/') %>
+                <%= image_tag @site.site_sketch, class: "w-full h-auto block" %>
+              <% else %>
+                <div class="p-8 text-center bg-slate-50 flex flex-col items-center gap-2">
+                  <span class="material-symbols-outlined text-3xl text-slate-400">architecture</span>
+                  <p class="text-[10px] font-bold text-slate-500 truncate w-full"><%= @site.site_sketch.filename %></p>
+                </div>
+              <% end %>
+            </div>
+            <%= link_to url_for(@site.site_sketch), class: "w-full h-10 border border-slate-200 text-slate-700 font-bold rounded-xl flex items-center justify-center gap-2 text-xs no-underline hover:bg-slate-50", target: "_blank" do %>
+              <span class="material-symbols-outlined text-sm">fullscreen</span> Full Sketch
+            <% end %>
+          <% end %>
+        </div>
+        
+        <% unless @site.site_map.attached? || @site.site_sketch.attached? %>
+          <p class="text-xs text-slate-400 text-center py-4 bg-slate-50 rounded-xl border border-slate-100 border-dashed">No documentation.</p>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

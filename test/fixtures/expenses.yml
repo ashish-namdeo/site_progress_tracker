@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  daily_progress: one
+  labor_cost: 9.99
+  machine_cost: 9.99
+  material_cost: 9.99
+  other_cost: 9.99
+
+two:
+  daily_progress: two
+  labor_cost: 9.99
+  machine_cost: 9.99
+  material_cost: 9.99
+  other_cost: 9.99

@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  site: one
+  daily_progress: one
+  message: MyText
+  created_by_admin: false
+
+two:
+  site: two
+  daily_progress: two
+  message: MyText
+  created_by_admin: false

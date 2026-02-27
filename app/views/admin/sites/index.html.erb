@@ -1,0 +1,74 @@
+<% content_for :page_title, "Project Portfolio" %>
+<% content_for :page_title, "Site Management" %>
+<div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+  <div class="p-6 border-b border-slate-100 flex items-center justify-between">
+    <div>
+      <h2 class="text-xl font-black text-slate-900 font-display tracking-tight">Active Sites</h2>
+      <p class="text-xs text-slate-500 font-bold uppercase tracking-wider mt-1">Portfolio Overview & Overseeing</p>
+    </div>
+    <%= link_to new_admin_site_path, class: "h-11 px-6 bg-primary text-white font-bold rounded-xl flex items-center gap-2 shadow-lg shadow-primary/25 hover:bg-primary/90 transition-all no-underline text-sm" do %>
+      <span class="material-symbols-outlined text-lg">add</span> Register New Site
+    <% end %>
+  </div>
+  
+  <div class="overflow-x-auto">
+    <table class="w-full text-left border-collapse">
+      <thead>
+        <tr class="bg-slate-50/50">
+          <th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Site Details</th>
+          <th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Location</th>
+          <th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Supervisor</th>
+          <th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Progress / Cost</th>
+          <th class="px-6 py-4"></th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        <% @sites.each do |site| %>
+          <tr class="<%= 'bg-rose-50/30' if site.delayed? %> hover:bg-slate-50 transition-colors">
+            <td class="px-6 py-6">
+              <div class="flex flex-col">
+                <span class="text-base font-black text-slate-900 font-display"><%= site.name %></span>
+                <span class="text-[10px] text-slate-500 font-bold uppercase tracking-widest mt-1"><%= site.client_name %></span>
+              </div>
+            </td>
+            <td class="px-6 py-6 text-sm font-bold text-slate-500">
+               <div class="flex items-center gap-1">
+                 <span class="material-symbols-outlined text-xs">location_on</span>
+                 <%= site.location %>
+               </div>
+            </td>
+            <td class="px-6 py-6">
+              <% if site.supervisor %>
+                <div class="inline-flex items-center gap-2 bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full border border-emerald-100 overflow-hidden">
+                  <span class="size-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                  <span class="text-[10px] font-black uppercase tracking-wider"><%= site.supervisor.name %></span>
+                </div>
+              <% else %>
+                <div class="inline-flex items-center gap-2 bg-slate-100 text-slate-500 px-3 py-1 rounded-full border border-slate-200">
+                  <span class="size-1.5 rounded-full bg-slate-400"></span>
+                  <span class="text-[10px] font-black uppercase tracking-wider">Unassigned</span>
+                </div>
+              <% end %>
+            </td>
+            <td class="px-6 py-6">
+              <div class="flex flex-col gap-2 w-48">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] font-black text-slate-900 tracking-tight">₹<%= number_to_human(site.total_expenses) %></span>
+                  <span class="text-[10px] font-black text-primary"><%= site.progress_percentage %>%</span>
+                </div>
+                <div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-primary" style="width: <%= site.progress_percentage %>%"></div>
+                </div>
+              </div>
+            </td>
+            <td class="px-6 py-6 text-right">
+              <%= link_to admin_site_path(site), class: "group inline-flex items-center gap-2 text-primary text-[10px] font-black uppercase tracking-widest no-underline border border-primary/20 bg-primary/5 px-4 py-2 rounded-xl hover:bg-primary hover:text-white transition-all" do %>
+                Manage <span class="material-symbols-outlined text-xs group-hover:translate-x-1 transition-transform">chevron_right</span>
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

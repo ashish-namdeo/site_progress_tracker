@@ -1,0 +1,74 @@
+<% content_for :page_title, "Personnel Management" %>
+
+<div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+  <div class="p-6 border-b border-slate-100 flex items-center justify-between">
+    <div>
+      <h2 class="text-xl font-black text-slate-900 font-display tracking-tight">Field Supervisors</h2>
+      <p class="text-xs text-slate-500 font-bold uppercase tracking-wider mt-1">Personnel Roles & Account Oversight</p>
+    </div>
+    <%= link_to new_admin_supervisor_path, class: "h-11 px-6 bg-primary text-white font-bold rounded-xl flex items-center gap-2 shadow-lg shadow-primary/25 hover:bg-primary/90 transition-all no-underline text-sm" do %>
+      <span class="material-symbols-outlined text-lg">person_add</span> Add New Staff
+    <% end %>
+  </div>
+  
+  <div class="overflow-x-auto">
+    <table class="w-full text-left border-collapse">
+      <thead>
+        <tr class="bg-slate-50/50">
+          <th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Supervisor Name</th>
+          <th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Connectivity</th>
+          <th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest text-center">Active Sites</th>
+          <th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Status</th>
+          <th class="px-6 py-4"></th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        <% @supervisors.each do |supervisor| %>
+          <tr class="hover:bg-slate-50 transition-colors">
+            <td class="px-6 py-6">
+              <div class="flex flex-col">
+                <span class="text-base font-black text-slate-900 font-display"><%= supervisor.name %></span>
+                <span class="text-[10px] text-slate-500 font-bold uppercase tracking-widest mt-1">Joined <%= supervisor.created_at.strftime("%b %d, %Y") %></span>
+              </div>
+            </td>
+            <td class="px-6 py-6 text-sm font-bold text-slate-500">
+               <div class="flex items-center gap-2">
+                 <span class="material-symbols-outlined text-sm text-slate-300">mail</span>
+                 <%= supervisor.email %>
+               </div>
+            </td>
+            <td class="px-6 py-6 text-center">
+              <span class="px-3 py-1 bg-slate-100 rounded-lg text-xs font-black text-slate-600 border border-slate-200">
+                <%= supervisor.sites.count %> Sites
+              </span>
+            </td>
+            <td class="px-6 py-6">
+              <% if supervisor.active? %>
+                <div class="inline-flex items-center gap-2 bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full border border-emerald-100">
+                  <span class="size-1.5 rounded-full bg-emerald-500"></span>
+                  <span class="text-[10px] font-black uppercase tracking-wider">Active Authorized</span>
+                </div>
+              <% else %>
+                <div class="inline-flex items-center gap-2 bg-rose-50 text-rose-700 px-3 py-1 rounded-full border border-rose-100">
+                  <span class="size-1.5 rounded-full bg-rose-500"></span>
+                  <span class="text-[10px] font-black uppercase tracking-wider">Account Suspended</span>
+                </div>
+              <% end %>
+            </td>
+            <td class="px-6 py-6 text-right">
+              <div class="flex items-center justify-end gap-3">
+                <%= link_to edit_admin_supervisor_path(supervisor), class: "size-10 flex items-center justify-center rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all no-underline" do %>
+                  <span class="material-symbols-outlined text-lg">edit</span>
+                <% end %>
+                
+                <%= button_to toggle_active_admin_supervisor_path(supervisor), method: :patch, class: "h-10 px-4 rounded-xl font-black text-[10px] uppercase tracking-widest border transition-all #{supervisor.active? ? 'border-rose-200 bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white' : 'border-emerald-200 bg-emerald-50 text-emerald-600 hover:bg-emerald-600 hover:text-white'}" do %>
+                  <%= supervisor.active? ? 'Suspend' : 'Reinstate' %>
+                <% end %>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

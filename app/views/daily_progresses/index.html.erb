@@ -1,0 +1,70 @@
+<% content_for :page_title, "Daily Logs: #{@site.name}" %>
+
+<div class="flex flex-col gap-6">
+  <!-- Top bar -->
+  <section class="flex flex-col gap-4">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <%= link_to site_path(@site), class: "size-10 rounded-xl bg-slate-800 flex items-center justify-center text-slate-400 no-underline" do %>
+          <span class="material-symbols-outlined">arrow_back</span>
+        <% end %>
+        <h2 class="text-xl font-bold font-display text-white">Log History</h2>
+      </div>
+      <% if current_user.supervisor? %>
+        <%= link_to new_site_daily_progress_path(@site), class: "h-11 px-4 bg-primary text-white font-bold rounded-xl flex items-center gap-2 shadow-lg shadow-primary/25 no-underline text-sm" do %>
+          <span class="material-symbols-outlined text-lg">add</span> New Log
+        <% end %>
+      <% end %>
+    </div>
+  </section>
+
+  <!-- Items list -->
+  <div class="flex flex-col gap-4 mt-2">
+    <% @daily_progresses.each do |dp| %>
+      <%= link_to site_daily_progress_path(@site, dp), class: "flex items-center gap-4 rounded-2xl glass-card p-4 no-underline group active:bg-slate-800 transition-all" do %>
+        <div class="h-14 w-14 shrink-0 rounded-xl <%= dp.quantity_completed.to_f.zero? ? 'bg-rose-500/10 text-rose-500' : 'bg-primary/10 text-primary' %> flex flex-col items-center justify-center">
+          <span class="text-[9px] font-black uppercase tracking-tighter leading-none"><%= dp.date&.strftime("%^b") %></span>
+          <span class="text-xl font-black font-display leading-none"><%= dp.date&.strftime("%d") %></span>
+        </div>
+        
+        <div class="flex-1 overflow-hidden">
+          <div class="flex items-center justify-between mb-0.5">
+            <h4 class="truncate font-bold text-slate-100 group-hover:text-primary transition-colors text-base"><%= dp.work_type %></h4>
+            <div class="flex items-center gap-1.5 pt-0.5">
+              <span class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">₹<%= number_with_delimiter(dp.daily_expense.round) %></span>
+            </div>
+          </div>
+          
+          <div class="flex items-center justify-between">
+            <p class="text-xs text-slate-500 font-medium truncate w-32"><%= dp.description %></p>
+            <div class="flex items-center gap-2">
+              <div class="flex items-center gap-0.5 text-slate-500">
+                <span class="material-symbols-outlined text-[10px]">group</span>
+                <span class="text-[10px] font-black"><%= dp.labor_count %></span>
+              </div>
+              <div class="flex items-center gap-0.5 text-slate-500">
+                <span class="material-symbols-outlined text-[10px]">photo_library</span>
+                <span class="text-[10px] font-black"><%= dp.photos.count %></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="flex flex-col items-end gap-1">
+          <div class="flex items-baseline gap-1">
+            <span class="text-lg font-black font-display text-white"><%= dp.quantity_completed %></span>
+            <span class="text-[9px] text-slate-500 font-black uppercase tracking-widest"><%= @site.unit %></span>
+          </div>
+          <span class="material-symbols-outlined text-slate-600">chevron_right</span>
+        </div>
+      <% end %>
+    <% end %>
+
+    <% if @daily_progresses.empty? %>
+      <div class="rounded-2xl border-2 border-dashed border-slate-800 p-12 flex flex-col items-center justify-center text-slate-600 gap-3">
+        <span class="material-symbols-outlined text-5xl">history</span>
+        <p class="text-sm font-bold uppercase tracking-wider">No logs available</p>
+      </div>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,81 @@
+<%= form_with(model: site, local: true, class: "flex flex-col gap-6") do |f| %>
+  <% if site.errors.any? %>
+    <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-sm flex items-start gap-3">
+      <span class="material-symbols-outlined text-lg">error</span>
+      <div class="flex flex-col gap-1">
+        <span class="font-black uppercase tracking-widest text-[10px]">Submission Issues</span>
+        <ul class="list-disc pl-4 font-bold text-xs">
+          <% site.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+          <% end %>
+        </ul>
+      </div>
+    </div>
+  <% end %>
+
+  <div class="glass-card rounded-3xl p-6 flex flex-col gap-6">
+    <div class="flex flex-col gap-2">
+      <%= f.label :name, "Site Name", class: "text-[10px] text-slate-400 font-black uppercase tracking-widest px-1" %>
+      <%= f.text_field :name, class: "w-full rounded-xl border-slate-700 bg-slate-900/50 text-white h-14 px-4 text-base font-bold focus:ring-2 focus:ring-primary/50 transition-all", placeholder: "e.g. Skyline Heights Phase 1" %>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4">
+      <div class="flex flex-col gap-2">
+        <%= f.label :location, class: "text-[10px] text-slate-400 font-black uppercase tracking-widest px-1" %>
+        <%= f.text_field :location, class: "w-full rounded-xl border-slate-700 bg-slate-900/50 text-white h-14 px-4 text-base focus:ring-2 focus:ring-primary/50 transition-all", placeholder: "City, State" %>
+      </div>
+      <div class="flex flex-col gap-2">
+        <%= f.label :client_name, "Client", class: "text-[10px] text-slate-400 font-black uppercase tracking-widest px-1" %>
+        <%= f.text_field :client_name, class: "w-full rounded-xl border-slate-700 bg-slate-900/50 text-white h-14 px-4 text-base focus:ring-2 focus:ring-primary/50 transition-all", placeholder: "Client Org" %>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4">
+      <div class="flex flex-col gap-2">
+        <%= f.label :start_date, "Start Date", class: "text-[10px] text-slate-400 font-black uppercase tracking-widest px-1" %>
+        <%= f.date_field :start_date, class: "w-full rounded-xl border-slate-700 bg-slate-900/50 text-white h-14 px-4 text-base focus:ring-2 focus:ring-primary/50 transition-all" %>
+      </div>
+      <div class="flex flex-col gap-2">
+        <%= f.label :end_date, "End Date", class: "text-[10px] text-slate-400 font-black uppercase tracking-widest px-1" %>
+        <%= f.date_field :end_date, class: "w-full rounded-xl border-slate-700 bg-slate-900/50 text-white h-14 px-4 text-base focus:ring-2 focus:ring-primary/50 transition-all" %>
+      </div>
+    </div>
+  </div>
+
+  <div class="glass-card rounded-3xl p-6 flex flex-col gap-6">
+    <h3 class="text-[10px] text-slate-400 font-black uppercase tracking-widest flex items-center gap-2">
+      <span class="material-symbols-outlined text-sm">payments</span> Contract & Targets
+    </h3>
+
+    <div class="grid grid-cols-3 gap-4">
+      <div class="flex flex-col gap-2">
+        <%= f.label :contract_value, "Value (₹)", class: "text-[10px] text-slate-400 font-black uppercase tracking-widest px-1" %>
+        <%= f.number_field :contract_value, class: "w-full rounded-xl border-slate-700 bg-slate-900/50 text-white h-14 px-4 text-base font-bold focus:ring-2 focus:ring-primary/50 transition-all" %>
+      </div>
+      <div class="flex flex-col gap-2">
+        <%= f.label :target_quantity, "Target Qty", class: "text-[10px] text-slate-400 font-black uppercase tracking-widest px-1" %>
+        <%= f.number_field :target_quantity, class: "w-full rounded-xl border-slate-700 bg-slate-900/50 text-white h-14 px-4 text-base font-bold focus:ring-2 focus:ring-primary/50 transition-all" %>
+      </div>
+      <div class="flex flex-col gap-2">
+        <%= f.label :unit, "Unit", class: "text-[10px] text-slate-400 font-black uppercase tracking-widest px-1" %>
+        <%= f.text_field :unit, class: "w-full rounded-xl border-slate-700 bg-slate-900/50 text-white h-14 px-4 text-base focus:ring-2 focus:ring-primary/50 transition-all", placeholder: "sq ft" %>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <%= f.label :payment_received, "Payment Received (₹)", class: "text-[10px] text-slate-400 font-black uppercase tracking-widest px-1" %>
+      <%= f.number_field :payment_received, class: "w-full rounded-xl border-slate-700 bg-slate-900/50 text-white h-14 px-4 text-base focus:ring-2 focus:ring-primary/50 transition-all", placeholder: "0.00" %>
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <%= f.label :supervisor_id, "Assigned Supervisor", class: "text-[10px] text-slate-400 font-black uppercase tracking-widest px-1" %>
+      <%= f.collection_select :supervisor_id, User.where(role: :supervisor), :id, :name, { include_blank: 'Select a supervisor' }, { class: "w-full rounded-xl border-slate-700 bg-slate-900/50 text-white h-14 px-4 text-base focus:ring-2 focus:ring-primary/50 transition-all appearance-none" } %>
+    </div>
+  </div>
+
+  <div class="flex items-center gap-4 pb-4">
+    <%= f.submit (site.new_record? ? "Create Site" : "Update Site"), class: "h-14 px-8 bg-primary text-white font-black rounded-2xl shadow-lg shadow-primary/25 hover:bg-primary/90 active:scale-[0.98] transition-all cursor-pointer flex-1 uppercase text-[10px] tracking-widest" %>
+    <% cancel_route = current_user.admin? ? admin_root_path : root_path %>
+    <%= link_to "Cancel", cancel_route, class: "h-14 px-8 border border-slate-700 text-slate-400 font-black rounded-2xl hover:bg-slate-900 transition-all no-underline flex items-center justify-center uppercase text-[10px] tracking-[0.2em]" %>
+  </div>
+<% end %>

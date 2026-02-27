@@ -1,0 +1,23 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  location: MyString
+  client_name: MyString
+  start_date: 2026-02-27
+  end_date: 2026-02-27
+  contract_value: 9.99
+  target_quantity: 9.99
+  unit: MyString
+  supervisor: one
+
+two:
+  name: MyString
+  location: MyString
+  client_name: MyString
+  start_date: 2026-02-27
+  end_date: 2026-02-27
+  contract_value: 9.99
+  target_quantity: 9.99
+  unit: MyString
+  supervisor: two

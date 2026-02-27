@@ -1,0 +1,21 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  site: one
+  date: 2026-02-27
+  work_type: MyString
+  description: MyText
+  quantity_completed: 9.99
+  labor_count: 1
+  machine_hours: 9.99
+  weather: MyString
+
+two:
+  site: two
+  date: 2026-02-27
+  work_type: MyString
+  description: MyText
+  quantity_completed: 9.99
+  labor_count: 1
+  machine_hours: 9.99
+  weather: MyString

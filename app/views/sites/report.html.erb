@@ -1,0 +1,99 @@
+<div class="p-8 max-w-5xl mx-auto bg-white" style="font-family: 'Outfit', sans-serif;">
+  <div class="flex justify-between items-start border-b-2 border-slate-900 pb-8">
+    <div>
+      <h1 class="text-3xl font-black text-slate-900 tracking-tight uppercase">Weekly Progress Summary</h1>
+      <p class="text-lg font-bold text-slate-500 mt-1"><%= @site.name %> • <%= @site.client_name %></p>
+    </div>
+    <div class="text-right">
+      <div class="inline-block bg-slate-100 px-3 py-1 rounded text-[10px] font-black tracking-widest uppercase mb-2">Weekly Field Report</div>
+      <p class="text-xs font-bold text-slate-900">ID: <span class="text-slate-500 font-medium">TRK-<%= @site.id %>-<%= Time.now.to_i %></span></p>
+      <p class="text-xs font-bold text-slate-900">Week: <span class="text-slate-500 font-medium"><%= @week_start.strftime("%b %d") %> – <%= @week_end.strftime("%b %d, %Y") %></span></p>
+    </div>
+  </div>
+
+  <div class="grid <%= current_user.admin? ? 'grid-cols-4' : 'grid-cols-2' %> gap-4 mt-8">
+    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+      <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest">Physical Progress</span>
+      <div class="text-2xl font-black text-slate-900 mt-1"><%= @site.progress_percentage %>%</div>
+      <div class="text-[10px] text-slate-500 font-bold mt-1"><%= @site.daily_progresses.sum(:quantity_completed) %> / <%= @site.target_quantity %> <%= @site.unit %></div>
+    </div>
+    <% if current_user.admin? %>
+      <div class="p-4 bg-slate-900 rounded-xl border border-slate-800 text-white shadow-lg shadow-slate-900/10">
+        <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest">Investment (Total)</span>
+        <div class="text-2xl font-black text-emerald-400 mt-1">₹<%= number_to_human(@site.total_expenses) %></div>
+        <div class="text-[10px] text-slate-400 font-bold mt-1">Target: ₹<%= number_to_human(@site.contract_value) %></div>
+      </div>
+    <% end %>
+    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+      <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest">Velocity</span>
+      <div class="text-2xl font-black text-slate-900 mt-1"><%= @site.labor_productivity %></div>
+      <span class="text-[10px] text-slate-500 font-bold"><%= @site.unit %>/labor</span>
+    </div>
+    <% if current_user.admin? %>
+      <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+        <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest">Liquidity Gap</span>
+        <div class="text-2xl font-black text-rose-600 mt-1">₹<%= number_to_human(@site.outstanding_receivable) %></div>
+        <span class="text-[10px] text-slate-500 font-bold">Unpaid Invoices</span>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="mt-12">
+    <h3 class="text-xs font-black text-slate-900 uppercase tracking-widest mb-4 flex items-center gap-2">
+      <div class="size-2 bg-primary rounded-full"></div> Weekly Work Log (<%= @week_start.strftime("%b %d") %> – <%= @week_end.strftime("%b %d, %Y") %>)
+    </h3>
+    <table class="w-full border-collapse">
+      <thead>
+        <tr class="bg-slate-50">
+          <th class="px-4 py-3 text-left border-b border-slate-200 text-[10px] font-black text-slate-500 uppercase tracking-widest">Date</th>
+          <th class="px-4 py-3 text-left border-b border-slate-200 text-[10px] font-black text-slate-500 uppercase tracking-widest">Activity</th>
+          <th class="px-4 py-3 text-right border-b border-slate-200 text-[10px] font-black text-slate-500 uppercase tracking-widest">Volume</th>
+          <th class="px-4 py-3 text-right border-b border-slate-200 text-[10px] font-black text-slate-500 uppercase tracking-widest text-center">Resources</th>
+          <% if current_user.admin? %>
+            <th class="px-4 py-3 text-right border-b border-slate-200 text-[10px] font-black text-slate-500 uppercase tracking-widest">Day Cost (₹)</th>
+          <% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <% @daily_progresses.each do |dp| %>
+          <tr class="<%= 'bg-rose-50/50' if dp.quantity_completed.to_f.zero? %> border-b border-slate-100">
+            <td class="px-4 py-4 text-xs font-bold text-slate-900"><%= dp.date.strftime("%b %d, %Y") %></td>
+            <td class="px-4 py-4">
+              <span class="text-xs font-bold text-slate-900"><%= dp.work_type %></span>
+              <% if dp.delay_reason.present? %>
+                <div class="text-[9px] text-rose-600 font-black uppercase mt-1">ISSUE: <%= dp.delay_reason %></div>
+              <% end %>
+            </td>
+            <td class="px-4 py-4 text-right">
+              <span class="text-xs font-black text-slate-900"><%= number_with_delimiter(dp.quantity_completed) %></span>
+              <span class="text-[9px] text-slate-400 font-bold ml-1 uppercase"><%= @site.unit %></span>
+            </td>
+            <td class="px-4 py-4 text-center text-[10px] font-bold text-slate-600 tracking-tight">
+               <%= dp.labor_count %> STAFF • <%= dp.machine_hours %> MH
+            </td>
+            <% if current_user.admin? %>
+              <td class="px-4 py-4 text-right text-xs font-black text-slate-900 tracking-tight">
+                <%= number_with_delimiter(dp.total_cost.to_f.round) %>
+              </td>
+            <% end %>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="mt-20 grid grid-cols-2 gap-12 text-black">
+    <div class="border-t border-slate-900 pt-4 text-center">
+      <p class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">Authorized Field Lead</p>
+      <p class="text-sm font-black text-slate-900 mt-1 uppercase tracking-tighter"><%= @site.supervisor&.name %></p>
+    </div>
+    <div class="border-t border-slate-900 pt-4 text-center">
+      <p class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">Operations Management</p>
+      <p class="text-sm font-black text-slate-200 mt-1 uppercase tracking-tighter">_____________________</p>
+    </div>
+  </div>
+
+  <div class="mt-12 text-[10px] text-slate-400 font-bold text-center uppercase tracking-widest pt-8 border-t border-slate-50 italic">
+    Generated via TrackProgress Intelligence • <%= Time.now.strftime("%B %d, %Y %I:%M %p") %>
+  </div>
+</div>
